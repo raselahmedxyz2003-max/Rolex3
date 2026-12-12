@@ -44,6 +44,9 @@ jobs:
           rep('tts?.speak(msg, TextToSpeech.QUEUE_FLUSH, null, "rolex")', 'tts?.speak(msg, TextToSpeech.QUEUE_FLUSH, null, "rolex")\n        handler.postDelayed({ speaking = false }, 4000)')
           rep('Log.d("Rolex", "Heard: $t")', 'Log.d("Rolex", "Heard: $t")\n        handler.post { android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_SHORT).show() }')
           rep('private val WAKE = listOf("rolex",', 'private val WAKE = listOf("রোলেক", "রলেক", "rolek", "rolex",')
+          rep('            startActivity(i)\n            true', '            (RolexAccess.instance ?: this).startActivity(i)\n            true')
+          rep('Log.e("Rolex", "launch fail", e)', 'Log.e("Rolex", "launch fail", e)\n            handler.post { android.widget.Toast.makeText(this, "launch fail: " + e.message, android.widget.Toast.LENGTH_LONG).show() }')
+          rep('val intent = match?.let { pm.getLaunchIntentForPackage(it.activityInfo.packageName) }', 'val intent = match?.let { pm.getLaunchIntentForPackage(it.activityInfo.packageName) }\n        handler.post { android.widget.Toast.makeText(this, "app: " + q + " found=" + (match != null), android.widget.Toast.LENGTH_LONG).show() }')
           open(p, "w", encoding="utf-8").write(s)
           PY
 
